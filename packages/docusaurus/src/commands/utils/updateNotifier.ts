@@ -108,6 +108,9 @@ async function getUpgradeCommand(sitePkg: SitePackageJson): Promise<string> {
 
   const yarnVersion = await getYarnVersion();
   if (!yarnVersion) {
+    if (await pathExists(path.resolve('pnpm-lock.yaml'))) {
+      return `pnpm up ${siteDocusaurusPackagesForUpdate}`;
+    }
     return `npm i ${siteDocusaurusPackagesForUpdate}`;
   }
   return yarnVersion >= 2
